@@ -1,0 +1,114 @@
+@charset "UTF-8";
+/* VS Code Light Modern syntax highlighting for Tahoe Light theme */
+
+.cm-s-inner .cm-variable,
+.cm-s-inner .cm-property {
+    color: #001080;
+}
+
+.cm-s-inner .cm-operator {
+    color: #000000;
+}
+
+.cm-s-inner .cm-keyword {
+    color: #0000ff;
+}
+
+.cm-s-inner .cm-tag {
+    color: #800000;
+}
+
+.cm-s-inner .cm-attribute {
+    color: #e50000;
+}
+
+.CodeMirror div.CodeMirror-cursor {
+    border-left: 1px solid rgba(0, 0, 0, 0.85);
+    z-index: 3;
+}
+
+.cm-s-inner .cm-string {
+    color: #a31515;
+}
+
+.cm-s-inner .cm-comment,
+.cm-s-inner.cm-comment {
+    color: #008000;
+}
+
+.cm-s-inner .cm-header,
+.cm-s-inner .cm-def,
+.cm-s-inner.cm-header,
+.cm-s-inner.cm-def {
+    color: #795E26;
+}
+
+.cm-s-inner .cm-quote,
+.cm-s-inner.cm-quote {
+    color: #008000;
+}
+
+.cm-s-inner .cm-hr {
+    color: rgba(0, 0, 0, 0.25);
+}
+
+.cm-s-inner .cm-link {
+    color: #0000ff;
+}
+
+.cm-s-inner .cm-negative {
+    color: #e51400;
+}
+
+.cm-s-inner .cm-positive {
+    color: #098658;
+}
+
+.cm-s-inner .cm-string-2 {
+    color: #811f3f;
+}
+
+.cm-s-inner .cm-meta,
+.cm-s-inner .cm-qualifier {
+    color: #0000ff;
+}
+
+.cm-s-inner .cm-builtin {
+    color: #267f99;
+}
+
+.cm-s-inner .cm-bracket {
+    color: #0431fa;
+}
+
+.cm-s-inner .cm-atom,
+.cm-s-inner.cm-atom {
+    color: #0000ff;
+}
+
+.cm-s-inner .cm-number {
+    color: #098658;
+}
+
+.cm-s-inner .cm-variable {
+    color: #001080;
+}
+
+.cm-s-inner .cm-variable-2 {
+    color: #001080;
+}
+
+.cm-s-inner .cm-variable-3 {
+    color: #267f99;
+}
+
+.CodeMirror-selectedtext,
+.CodeMirror-selected {
+    background: #B3D7FF;
+    color: #000 !important;
+    text-shadow: none;
+}
+
+.CodeMirror-gutters {
+    border-right: none;
+}

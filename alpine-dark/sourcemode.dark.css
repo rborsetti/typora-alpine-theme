@@ -1,0 +1,37 @@
+@charset "UTF-8";
+/* VS Code Dark Modern source mode styling for Tahoe Dark theme */
+
+.cm-s-typora-default .cm-header,
+.cm-s-typora-default .cm-property {
+    color: #569cd6;
+}
+
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+    border-left: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.cm-s-typora-default .cm-comment {
+    color: #6A9955;
+}
+
+.cm-s-typora-default .cm-string {
+    color: #ce9178;
+}
+
+.cm-s-typora-default .cm-atom,
+.cm-s-typora-default .cm-number {
+    color: #b5cea8;
+}
+
+.cm-s-typora-default .cm-link {
+    color: #569cd6;
+}
+
+.cm-s-typora-default .CodeMirror-activeline-background {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.cm-s-typora-default .cm-comment,
+.cm-s-typora-default .cm-code {
+    color: #6A9955;
+}

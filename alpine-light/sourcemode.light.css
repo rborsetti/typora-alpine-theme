@@ -1,0 +1,37 @@
+@charset "UTF-8";
+/* VS Code Light Modern source mode styling for Tahoe Light theme */
+
+.cm-s-typora-default .cm-header,
+.cm-s-typora-default .cm-property {
+    color: #0000ff;
+}
+
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+    border-left: 2px solid rgba(0, 0, 0, 0.85);
+}
+
+.cm-s-typora-default .cm-comment {
+    color: #008000;
+}
+
+.cm-s-typora-default .cm-string {
+    color: #a31515;
+}
+
+.cm-s-typora-default .cm-atom,
+.cm-s-typora-default .cm-number {
+    color: #098658;
+}
+
+.cm-s-typora-default .cm-link {
+    color: #0000ff;
+}
+
+.cm-s-typora-default .CodeMirror-activeline-background {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.cm-s-typora-default .cm-comment,
+.cm-s-typora-default .cm-code {
+    color: #008000;
+}

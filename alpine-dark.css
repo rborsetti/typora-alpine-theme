@@ -1,0 +1,1208 @@
+@import "alpine-dark/mermaid.dark.css";
+@import "alpine-dark/codeblock.dark.css";
+@import "alpine-dark/sourcemode.dark.css";
+
+:root {
+    --bg-color: #1E1E1E;
+    --side-bar-bg-color: #282828;
+    --text-color: rgba(255, 255, 255, 0.85);
+
+    --select-text-bg-color: #3F638B;
+
+    --item-hover-bg-color: rgba(255, 255, 255, 0.06);
+    --item-hover-text-color: #FFFFFF;
+    --control-text-color: rgba(255, 255, 255, 0.55);
+    --control-text-hover-color: #FFFFFF;
+    --window-border: 1px solid rgba(255, 255, 255, 0.12);
+
+    --active-file-bg-color: #464646;
+    --active-file-border-color: #007AFF;
+    --active-file-text-color: #FFFFFF;
+
+    --primary-color: #007AFF;
+
+    --rawblock-edit-panel-bd: #323232;
+
+    --search-select-bg-color: #007AFF;
+}
+
+/* ==========================================
+   BASE
+   ========================================== */
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    background: var(--bg-color);
+    fill: currentColor;
+    line-height: 1.6;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+div.code-tooltip-content {
+    color: rgba(255, 255, 255, 0.85);
+    border-color: transparent;
+    font-family: -apple-system, "SF Pro Text", "SF Pro", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ==========================================
+   EDITOR
+   ========================================== */
+
+#write {
+    max-width: 860px;
+    padding: 30px 60px 100px;
+}
+
+@media only screen and (min-width: 1400px) {
+    #write {
+        max-width: 960px;
+    }
+}
+
+@media only screen and (min-width: 1800px) {
+    #write {
+        max-width: 1100px;
+    }
+}
+
+/* ==========================================
+   TYPOGRAPHY — HEADINGS
+   ========================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: -apple-system, "SF Pro Display", "SF Pro", "Helvetica Neue", Arial, sans-serif;
+    clear: both;
+    -ms-word-wrap: break-word;
+    word-wrap: break-word;
+    margin: 0;
+    padding: 0;
+    color: #FFFFFF;
+}
+
+h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin-top: 2em;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin-top: 1.75em;
+    margin-bottom: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+h3 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin-top: 1.5em;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+
+h4 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    margin-top: 1.25em;
+    margin-bottom: 0.625rem;
+    font-weight: 500;
+}
+
+h5 {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-top: 1.25em;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+h6 {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin-top: 1.25em;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+@media (min-width: 980px) {
+    h3.md-focus:before,
+    h4.md-focus:before,
+    h5.md-focus:before,
+    h6.md-focus:before {
+        color: rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 4px;
+        position: absolute;
+        left: -1.642857143rem;
+        top: .357142857rem;
+        float: left;
+        font-size: 9px;
+        padding-left: 2px;
+        padding-right: 2px;
+        vertical-align: bottom;
+        font-weight: normal;
+        line-height: normal;
+    }
+
+    h3.md-focus:before {
+        content: 'h3';
+    }
+
+    h4.md-focus:before {
+        content: 'h4';
+    }
+
+    h5.md-focus:before {
+        content: 'h5';
+        top: 0px;
+    }
+
+    h6.md-focus:before {
+        content: 'h6';
+        top: 0px;
+    }
+}
+
+/* ==========================================
+   TYPOGRAPHY — BODY
+   ========================================== */
+
+p {
+    -ms-word-wrap: break-word;
+    word-wrap: break-word;
+}
+
+p,
+ul,
+dd,
+ol,
+hr,
+address,
+pre,
+table,
+iframe,
+.wp-caption,
+.wp-audio-shortcode,
+.wp-video-shortcode {
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+}
+
+b,
+th,
+dt,
+strong {
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+i,
+em,
+dfn,
+cite {
+    font-style: italic;
+}
+
+/* ==========================================
+   LINKS
+   ========================================== */
+
+a {
+    color: #419CFF;
+    text-decoration: none;
+    outline: 0;
+    -webkit-transition: all 0.2s ease;
+    transition: all 0.2s ease;
+}
+
+a:hover {
+    color: #6DB3FF;
+    text-decoration: underline;
+    outline: 0;
+}
+
+a:focus {
+    outline: thin dotted;
+}
+
+table a {
+    color: #419CFF;
+}
+
+/* ==========================================
+   SELECTION
+   ========================================== */
+
+::-moz-selection {
+    background: #3F638B;
+    color: #fff;
+    text-shadow: none;
+}
+
+*.in-text-selection,
+::selection {
+    background: #3F638B;
+    color: #fff;
+    text-shadow: none;
+}
+
+/* ==========================================
+   LISTS
+   ========================================== */
+
+ul,
+ol {
+    padding: 0 0 0 1.875rem;
+}
+
+ul {
+    list-style: disc;
+}
+
+ol {
+    list-style: decimal;
+}
+
+ul ul,
+ol ol,
+ul ol,
+ol ul {
+    margin: 0;
+}
+
+/* ==========================================
+   BLOCKQUOTES
+   ========================================== */
+
+blockquote {
+    padding-left: 1.25rem;
+    margin: 0 0 1.25rem 0;
+    border-left: 3px solid rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 0 8px 8px 0;
+    padding: 0.75rem 1.25rem;
+    margin-top: 0.5rem;
+}
+
+/* ==========================================
+   CODE
+   ========================================== */
+
+pre,
+code,
+kbd,
+tt,
+var {
+    font-size: 0.9em;
+    font-family: "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+code,
+tt,
+var {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 2px 6px;
+}
+
+kbd {
+    padding: 3px 6px;
+    font-size: 0.85em;
+    color: rgba(255, 255, 255, 0.85);
+    background-color: #323232;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+pre.md-fences {
+    padding: 16px 20px 16px 20px;
+    margin-bottom: 1.25rem;
+    background: #161618;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+}
+
+.CodeMirror-gutters {
+    background: #161618;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.enable-diagrams pre.md-fences[lang="sequence"] .code-tooltip,
+.enable-diagrams pre.md-fences[lang="flow"] .code-tooltip,
+.enable-diagrams pre.md-fences[lang="mermaid"] .code-tooltip {
+    bottom: -2.2em;
+    right: 4px;
+}
+
+/* ==========================================
+   HORIZONTAL RULE
+   ========================================== */
+
+hr {
+    height: 1px;
+    border: 0;
+    margin: 2rem 0 !important;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+/* ==========================================
+   TABLES
+   ========================================== */
+
+table {
+    max-width: 100%;
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 8px 12px;
+    vertical-align: top;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+th {
+    background: rgba(255, 255, 255, 0.06);
+    font-weight: 600;
+}
+
+tr:nth-child(2n) {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* ==========================================
+   IMAGES
+   ========================================== */
+
+#write img {
+    border-radius: 10px;
+}
+
+/* ==========================================
+   MARK / HIGHLIGHT
+   ========================================== */
+
+mark {
+    background: rgba(255, 214, 0, 0.3);
+    border-radius: 3px;
+    padding: 1px 3px;
+    color: inherit;
+}
+
+/* ==========================================
+   FOOTNOTES
+   ========================================== */
+
+sup.md-footnote {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #419CFF;
+    border-radius: 4px;
+    padding: 1px 4px;
+}
+
+/* ==========================================
+   TASK LISTS
+   ========================================== */
+
+.task-list {
+    padding-left: 0;
+}
+
+.md-task-list-item {
+    padding-left: 1.25rem;
+}
+
+.md-task-list-item > input {
+    top: auto;
+    margin-left: -1.3em;
+    margin-top: 0.3rem;
+    -webkit-appearance: none;
+}
+
+.md-task-list-item > input:before {
+    content: "";
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    vertical-align: middle;
+    text-align: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    background-color: transparent;
+    border-radius: 4px;
+    margin-top: -0.35rem;
+    transition: all 0.2s ease;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before {
+    content: '\2713';
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: #FFFFFF;
+    background-color: #007AFF;
+    border-color: #007AFF;
+}
+
+/* ==========================================
+   MATH
+   ========================================== */
+
+.md-inline-math script {
+    color: #5DD8FF;
+}
+
+.md-inline-math svg {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.md-mathjax-midline {
+    background-color: #323232;
+    border-bottom: none;
+}
+
+#math-inline-preview .md-arrow:after {
+    background: #1E1E1E;
+}
+
+/* ==========================================
+   TABLE OF CONTENTS
+   ========================================== */
+
+.md-toc-item {
+    color: #419CFF;
+}
+
+#write div.md-toc-tooltip {
+    background-color: var(--bg-color);
+}
+
+.dropdown-menu .btn:hover,
+.dropdown-menu .btn:focus,
+.md-toc .btn:hover,
+.md-toc .btn:focus {
+    color: white;
+    background: #007AFF;
+}
+
+#toc-dropmenu {
+    background: rgba(30, 30, 30, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 10px;
+}
+
+#toc-dropmenu .divider {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+/* ==========================================
+   TOOLTIPS
+   ========================================== */
+
+div.code-tooltip,
+.md-hover-tip .md-arrow:after {
+    background: #323232;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.popover.bottom > .arrow:after {
+    border-bottom-color: #323232;
+}
+
+#ty-tooltip {
+    background-color: #1E1E1E;
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+}
+
+/* ==========================================
+   NOTIFICATIONS
+   ========================================== */
+
+.native-window #md-notification {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================
+   QUICK OPEN
+   ========================================== */
+
+.auto-suggest-container {
+    border: 0px;
+    background-color: #323232;
+    border-radius: 10px;
+}
+
+#typora-quick-open {
+    background-color: #323232;
+    border-radius: 10px;
+}
+
+#typora-quick-open input {
+    background-color: #282828;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    color: #FFFFFF;
+    font-family: -apple-system, "SF Pro Text", "SF Pro", "Helvetica Neue", Arial, sans-serif;
+}
+
+.typora-quick-open-item {
+    background-color: inherit;
+    color: inherit;
+}
+
+.typora-quick-open-item.active,
+.typora-quick-open-item:hover {
+    background-color: #007AFF;
+    color: white;
+    border-radius: 6px;
+}
+
+.typora-quick-open-item:hover {
+    background-color: rgba(0, 122, 255, 0.7);
+}
+
+.typora-search-spinner > div {
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================
+   FRONT MATTER / META
+   ========================================== */
+
+#write pre.md-meta-block {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    background: transparent;
+    padding-bottom: 0.6em;
+    line-height: 1.6em;
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.btn,
+.btn .btn-default {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.btn-primary {
+    color: white;
+    background-color: #007AFF;
+    border-color: #007AFF;
+}
+
+.btn-default:hover,
+.btn-default:focus,
+.btn-default.focus,
+.btn-default:active,
+.btn-default.active,
+.open > .dropdown-toggle.btn-default {
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================
+   TABLE EDIT
+   ========================================== */
+
+.ty-table-edit {
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    background-color: var(--bg-color);
+}
+
+.popover-title {
+    background: transparent;
+}
+
+/* ==========================================
+   IMAGES — META
+   ========================================== */
+
+.md-image > .md-meta {
+    color: rgba(255, 255, 255, 0.55);
+    background: transparent;
+}
+
+.md-expand.md-image > .md-meta {
+    color: rgba(255, 255, 255, 0.70);
+}
+
+/* ==========================================
+   HEADING FOCUS INDICATORS
+   ========================================== */
+
+#write > h3:before,
+#write > h4:before,
+#write > h5:before,
+#write > h6:before {
+    border: none;
+    border-radius: 0px;
+    color: rgba(255, 255, 255, 0.25);
+    text-decoration: none;
+    left: -1.4rem;
+    top: 0.2rem;
+}
+
+#write > h3.md-focus:before {
+    top: 2px;
+}
+
+#write > h4.md-focus:before {
+    top: 2px;
+}
+
+/* ==========================================
+   HEADING ATTRIBUTES
+   ========================================== */
+
+h1.md-focus .md-attr,
+h2.md-focus .md-attr,
+h3.md-focus .md-attr,
+h4.md-focus .md-attr,
+h5.md-focus .md-attr,
+h6.md-focus .md-attr,
+.md-header-span .md-attr {
+    color: rgba(255, 255, 255, 0.25);
+    display: inline;
+}
+
+/* ==========================================
+   COMMENTS
+   ========================================== */
+
+.md-comment {
+    color: #6C7986;
+    opacity: 0.8;
+}
+
+/* ==========================================
+   OUTLINE / SIDEBAR
+   ========================================== */
+
+.outline-expander:before {
+    top: 2px;
+}
+
+#typora-sidebar {
+    box-shadow: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-tabs {
+    border-bottom: 0;
+}
+
+#typora-sidebar:hover .outline-title-wrapper {
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.outline-title-wrapper .btn {
+    color: inherit;
+}
+
+.outline-item:hover {
+    border-color: transparent;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: white;
+    border-radius: 6px;
+}
+
+/* ==========================================
+   MODALS
+   ========================================== */
+
+.modal-content {
+    background: #323232;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+}
+
+.modal-title {
+    font-size: 1.25em;
+    font-weight: 600;
+}
+
+.modal-content input {
+    background-color: #282828;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+}
+
+.modal-content .input-group-addon {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-backdrop.in {
+    opacity: 1;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.modal-content .btn-primary {
+    border-color: #007AFF;
+    background-color: #007AFF;
+}
+
+.modal-header {
+    border-bottom: 0;
+}
+
+.modal-footer {
+    border-top: 0;
+}
+
+.modal-footer .btn-default,
+.modal-footer .btn-primary,
+.modal-footer .btn-default:not(:hover) {
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+/* ==========================================
+   SEARCH PANEL
+   ========================================== */
+
+#md-searchpanel {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+#md-searchpanel input {
+    color: white;
+}
+
+.md-search-hit {
+    background: rgba(255, 214, 0, 0.35);
+    color: #FFFFFF;
+    border-radius: 2px;
+}
+
+.md-search-hit * {
+    color: #FFFFFF;
+}
+
+/* ==========================================
+   TABLE RESIZE
+   ========================================== */
+
+.md-table-resize-popover {
+    background-color: #323232;
+}
+
+.form-inline .input-group .input-group-addon {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================
+   ELECTRON UI
+   ========================================== */
+
+.context-menu,
+#spell-check-panel,
+#footer-word-count-info {
+    background-color: #323232;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+}
+
+.context-menu.dropdown-menu .divider,
+.dropdown-menu .divider {
+    background-color: rgba(255, 255, 255, 0.10);
+    opacity: 1;
+}
+
+footer {
+    color: inherit;
+}
+
+@media (max-width: 1000px) {
+    footer {
+        border-top: none;
+    }
+    footer:hover {
+        color: inherit;
+    }
+}
+
+footer.ty-footer {
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+#file-info-file-path .file-info-field-value:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    border-radius: 4px;
+}
+
+/* ==========================================
+   MEGAMENU
+   ========================================== */
+
+.megamenu-content,
+.megamenu-opened header {
+    background: var(--bg-color);
+}
+
+.megamenu-menu-panel h2,
+.megamenu-menu-panel h1,
+.long-btn {
+    color: inherit;
+}
+
+.megamenu-menu-panel input[type='text'] {
+    background: #282828;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    color: #FFFFFF;
+}
+
+#recent-file-panel-action-btn {
+    background: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+}
+
+.megamenu-menu-panel .dropdown-menu > li > a {
+    color: inherit;
+    background-color: #282828;
+    text-decoration: none;
+}
+
+.megamenu-menu-panel table td:nth-child(1) {
+    color: inherit;
+    font-weight: 600;
+}
+
+.megamenu-menu-panel tbody tr:hover td:nth-child(1) {
+    color: white;
+}
+
+#recent-file-panel tbody tr:nth-child(2n-1) {
+    background-color: transparent !important;
+}
+
+.megamenu-menu-panel tbody tr:hover td:nth-child(2) {
+    color: inherit;
+}
+
+.megamenu-menu-panel .btn {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: transparent;
+    border-radius: 8px;
+}
+
+/* ==========================================
+   TOOLBAR
+   ========================================== */
+
+.mouse-hover .toolbar-icon.btn:hover,
+#w-full.mouse-hover,
+#w-pin.mouse-hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+}
+
+#w-unpin {
+    background-color: #007AFF;
+    border-radius: 6px;
+}
+
+#top-titlebar,
+#top-titlebar * {
+    color: var(--item-hover-text-color);
+}
+
+.typora-sourceview-on #toggle-sourceview-btn,
+#footer-word-count:hover,
+.ty-show-word-count #footer-word-count {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+}
+
+#toggle-sourceview-btn:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+/* ==========================================
+   SCROLLBARS
+   ========================================== */
+
+.typora-node::-webkit-scrollbar {
+    width: 8px;
+}
+
+.typora-node::-webkit-scrollbar-thumb:vertical {
+    background: rgba(255, 255, 255, 0.20);
+    border-radius: 10px;
+}
+
+.typora-node::-webkit-scrollbar-thumb:vertical:active {
+    background: rgba(255, 255, 255, 0.50);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.20);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: rgba(255, 255, 255, 0.50);
+}
+
+#typora-sidebar:hover div.sidebar-content-content::-webkit-scrollbar-thumb:horizontal {
+    background: rgba(255, 255, 255, 0.20);
+}
+
+/* ==========================================
+   FILE LIST / SIDEBAR
+   ========================================== */
+
+#sidebar-files-menu {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    background-color: #323232;
+    border-radius: 10px;
+}
+
+.file-list-item {
+    border-bottom: none;
+}
+
+.file-list-item-summary {
+    opacity: 1;
+}
+
+.file-list-item.active:first-child {
+    border-top: none;
+}
+
+.file-node-background {
+    height: 32px;
+}
+
+.file-library-node.active > .file-node-content,
+.file-list-item.active {
+    color: var(--active-file-text-color);
+}
+
+.file-library-node.active > .file-node-background {
+    background-color: var(--active-file-bg-color);
+    border-radius: 6px;
+}
+
+.file-list-item.active {
+    background-color: var(--active-file-bg-color);
+    border-radius: 6px;
+}
+
+[data-is-directory="true"] .file-node-content {
+    margin-bottom: 0;
+}
+
+.file-node-title {
+    line-height: 22px;
+}
+
+.html-for-mac .file-node-open-state,
+.html-for-mac .file-node-icon {
+    line-height: 26px;
+}
+
+.sidebar-footer-item:hover,
+.footer-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    border-radius: 6px;
+}
+
+.ty-side-sort-btn.active,
+.ty-side-sort-btn:hover,
+.selected-folder-menu-item a:after {
+    color: white;
+}
+
+.active-tab-files #info-panel-tab-file,
+.active-tab-files #info-panel-tab-file:hover,
+.active-tab-outline #info-panel-tab-outline,
+.active-tab-outline #info-panel-tab-outline:hover {
+    color: #FFFFFF;
+}
+
+.nav-group-item:active {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-radius: 6px;
+}
+
+/* ==========================================
+   FOCUS MODE
+   ========================================== */
+
+.on-focus-mode .md-end-block:not(.md-focus):not(.md-focus-container) * {
+    color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.on-focus-mode .md-end-block:not(.md-focus) img,
+.on-focus-mode .md-task-list-item:not(.md-focus-container) > input {
+    opacity: 0.25 !important;
+}
+
+.on-focus-mode li[cid]:not(.md-focus-container) {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.on-focus-mode .md-fences.md-focus .CodeMirror-code > *:not(.CodeMirror-activeline) *,
+.on-focus-mode .CodeMirror.cm-s-inner:not(.CodeMirror-focused) * {
+    color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.on-focus-mode .md-focus,
+.on-focus-mode .md-focus-container {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.on-focus-mode #typora-source .CodeMirror-code > *:not(.CodeMirror-activeline) * {
+    color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* ==========================================
+   DIAGRAMS
+   ========================================== */
+
+#write .md-focus .md-diagram-panel {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin-left: -1px;
+    width: calc(100% + 2px);
+    border-radius: 10px;
+}
+
+#write .md-focus.md-fences-with-lineno .md-diagram-panel {
+    margin-left: auto;
+}
+
+.md-diagram-panel-error {
+    color: #FF4245;
+}
+
+/* ==========================================
+   PREFERENCES
+   ========================================== */
+
+.ty-preferences .btn-default {
+    background: transparent;
+}
+
+.ty-preferences .btn-default:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+}
+
+.ty-preferences select {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    height: 21px;
+    border-radius: 6px;
+    background-color: #282828;
+}
+
+.ty-preferences .nav-group-item.active,
+.export-item.active,
+.export-items-list-control,
+.export-detail {
+    background: var(--item-hover-bg-color);
+    border-radius: 6px;
+}
+
+.ty-preferences input[type="search"] {
+    border-color: rgba(255, 255, 255, 0.08);
+    background: #282828;
+    line-height: 22px;
+    border-radius: 8px;
+    color: white;
+}
+
+.ty-preferences input[type="search"]:focus {
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.3);
+    border-color: #007AFF;
+}
+
+/* ==========================================
+   ALERTS
+   ========================================== */
+
+.md-alert-text-note {
+    color: #419CFF;
+}
+
+.md-alert-text-important {
+    color: #DB34F2;
+}
+
+.md-alert-text-warning {
+    color: #FF9230;
+}
+
+/* ==========================================
+   MISC
+   ========================================== */
+
+audio:not([controls]) {
+    display: none;
+}
+
+[hidden] {
+    display: none;
+}
+
+.clear-btn-icon {
+    top: 8px;
+}
+
+.file-node-expanded > .file-node-children {
+    display: grid;
+}
